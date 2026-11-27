@@ -99,6 +99,7 @@ Web applications bind to the loopback interface. The VPN mesh provides a TLS end
 | [Forest hut IoT](docs/services/forest-hut.md) | **Self-developed** | Sensor logging, camera, and autonomous frost protection heating at a remote site |
 | [Job coordinator](docs/services/job-coordinator.md) | **Self-developed** (Node-RED) | Central scheduler for heavy background jobs |
 | [Pi-hole](docs/dns-filtering.md) | Off-the-shelf, custom deployment | Private DNS filtering with account-based access and tested failover |
+| [Coding agent host](docs/services/coding-agents.md) | Off-the-shelf, custom deployment | Always-on T3 Code server for AI coding agents in an unprivileged, memory-capped account |
 | [Monitoring](docs/monitoring.md) | Off-the-shelf + custom | Netdata, watchdogs, security bulletin feed, container CVE scans |
 
 ## Skills demonstrated
