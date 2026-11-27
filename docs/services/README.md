@@ -5,6 +5,7 @@
 | Jellyfin | Off-the-shelf | Native systemd service | [jellyfin.md](jellyfin.md) |
 | OpenCloud | Off-the-shelf, custom deployment | Native systemd services | [opencloud.md](opencloud.md) |
 | PdfSearch | Self-developed | Docker Compose | [pdfsearch.md](pdfsearch.md) |
+| Jellyfin Metadata Editor | Self-developed | Docker Compose | [metadata-editor.md](metadata-editor.md) |
 | Mail archive | Self-developed | Docker Compose | [mail-archive.md](mail-archive.md) |
 | Forest hut IoT | Self-developed | Native services on both Pis | [forest-hut.md](forest-hut.md) |
 | Job coordinator | Self-developed on Node-RED | Native systemd service | [job-coordinator.md](job-coordinator.md) |

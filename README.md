@@ -95,6 +95,7 @@ Web applications bind to the loopback interface. The VPN mesh provides a TLS end
 | [Jellyfin](docs/services/jellyfin.md) | Off-the-shelf | Personal media server for my own videos, openly licensed films and DRM-free music and audiobooks |
 | [OpenCloud](docs/services/opencloud.md) | Off-the-shelf, custom deployment | Personal cloud storage with web UI and mobile apps, three access gates and a CPU governor that protects media playback |
 | [PdfSearch](docs/services/pdfsearch.md) | **Self-developed** | OCR, full-text indexing and search for PDF documents ([source](https://github.com/KTV02/Pdf-SearchEngine)) |
+| [Jellyfin Metadata Editor](docs/services/metadata-editor.md) | **Self-developed** | Delegated, audited metadata editing for non-admin Jellyfin users behind a least-privilege backend |
 | [Mail archive](docs/services/mail-archive.md) | **Self-developed** | Tamper-evident long-term archive of my mailboxes, served read-only via IMAP and webmail |
 | [Forest hut IoT](docs/services/forest-hut.md) | **Self-developed** | Sensor logging, camera, and autonomous frost protection heating at a remote site |
 | [Job coordinator](docs/services/job-coordinator.md) | **Self-developed** (Node-RED) | Central scheduler for heavy background jobs |
@@ -111,4 +112,5 @@ Web applications bind to the loopback interface. The VPN mesh provides a TLS end
 - **Backup and DR**: encrypted, deduplicated, versioned backups, offline copies, restore testing
 - **Automation**: Node-RED flows, REST APIs, job queues with locks and heartbeats
 - **Software development**: Python (Flask, FastAPI), SQLite, nginx, OCR pipelines, IoT hardware (I²C, GPIO, camera)
+- **Application security**: threat modeling, delegated authorization in front of an API without fine-grained permissions, CSRF, XSS and SSRF defenses, tamper-evident audit logging, security regression tests
 - **Operations**: monitoring and alerting, vulnerability scanning, controlled update procedures, documentation

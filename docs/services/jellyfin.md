@@ -29,3 +29,7 @@ Jellyfin is the service where performance is noticed immediately. The [job coord
 - Cooperative jobs that are already running get a pause signal.
 - Backups and backup maintenance have their own playback guard.
 - Jellyfin itself is never stopped, restarted or throttled by automation.
+
+## Delegated metadata editing
+
+Family members can correct titles, episode numbers, artwork and provider matches through the separate [metadata editor](metadata-editor.md) without becoming Jellyfin administrators.
