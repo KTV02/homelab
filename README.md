@@ -15,7 +15,7 @@ It covers a **Raspberry Pi 5 main server** at home and a **Raspberry Pi 3B edge 
 | Remote access | WireGuard-based VPN mesh (Tailscale) | **Zero ports exposed to the internet**, TLS for every web UI |
 | Storage | 2× NVMe, 3× HDD, external SSD | Tiered media storage with mergerfs, dedicated HDD for cloud storage |
 | Applications | Jellyfin, OpenCloud, PdfSearch, mail archive, forest hut dashboard, Node-RED | Several self-developed applications |
-| Automation | Node-RED job coordinator | Schedules heavy jobs around media playback with locks and heartbeats |
+| Automation | Node-RED job coordinator, weekly calendar planner | Schedules heavy jobs around media playback with locks and heartbeats; replans a calendar to a target workload without manual steps |
 | IoT | Temperature/humidity sensor, PIR, camera, smart relay | Autonomous frost protection heating at the hut |
 | Backup | restic, encrypted | Versioned online repository + offline copy on a disconnected SSD |
 | Monitoring | Netdata, custom watchdogs, CVE scanning | Alerts pushed to a private chat channel |
@@ -99,6 +99,7 @@ Web applications bind to the loopback interface. The VPN mesh provides a TLS end
 | [Mail archive](docs/services/mail-archive.md) | **Self-developed** | Tamper-evident long-term archive of my mailboxes, served read-only via IMAP and webmail |
 | [Forest hut IoT](docs/services/forest-hut.md) | **Self-developed** | Sensor logging, camera, and autonomous frost protection heating at a remote site |
 | [Job coordinator](docs/services/job-coordinator.md) | **Self-developed** (Node-RED) | Central scheduler for heavy background jobs |
+| [Calendar planner](docs/services/calendar-planner.md) | **Self-developed** (Python) | Weekly replanning of a calendar to a target workload, with rule validation before every write |
 | [Pi-hole](docs/dns-filtering.md) | Off-the-shelf, custom deployment | Private DNS filtering with account-based access and tested failover |
 | [Coding agent host](docs/services/coding-agents.md) | Off-the-shelf, custom deployment | Always-on T3 Code server for AI coding agents in an unprivileged, memory-capped account |
 | [Monitoring](docs/monitoring.md) | Off-the-shelf + custom | Netdata, watchdogs, security bulletin feed, container CVE scans |
@@ -110,7 +111,7 @@ Web applications bind to the loopback interface. The VPN mesh provides a TLS end
 - **Networking**: VPN mesh design, reverse proxying with TLS, identity-aware access control, OpenID Connect, loopback-only binding, host and container firewalling for IPv4 and IPv6
 - **Storage**: ext4, union filesystems (mergerfs), capacity planning, SMART monitoring
 - **Backup and DR**: encrypted, deduplicated, versioned backups, offline copies, restore testing
-- **Automation**: Node-RED flows, REST APIs, job queues with locks and heartbeats
+- **Automation**: Node-RED flows, REST APIs, job queues with locks and heartbeats, idempotent scheduled jobs with Git-backed state
 - **Software development**: Python (Flask, FastAPI), SQLite, nginx, OCR pipelines, IoT hardware (I²C, GPIO, camera)
 - **Application security**: threat modeling, delegated authorization in front of an API without fine-grained permissions, CSRF, XSS and SSRF defenses, tamper-evident audit logging, security regression tests
 - **Operations**: monitoring and alerting, vulnerability scanning, controlled update procedures, documentation

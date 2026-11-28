@@ -11,6 +11,7 @@
 | Container vulnerability scan | Weekly CVE scan of running images ([Trivy](https://trivy.dev/)) |
 | Image update check | Newer upstream versions of deployed images |
 | Security bulletin flow | VPN vendor security bulletins (RSS), deduplicated |
+| Calendar planner | Failed or missed weekly runs, rule violations ([calendar-planner.md](services/calendar-planner.md)) |
 | Application health endpoints | Mail archive integrity, hut node sensors / camera / heating controller |
 | Antivirus | Documents added to PdfSearch are virus-scanned (ClamAV) |
 | Service health dashboard | Status of all services, including OpenCloud throttling |
