@@ -2,6 +2,9 @@
 
 Notable changes to the homelab (infrastructure, services, practices). Newest first.
 
+## 2026-12
+- Flashcards: self-hosted Anki sync server (loopback only, reachable over the VPN mesh) and an idempotent import job that turns AI-generated cards from a private repository into decks, keeps learning progress on edits, and writes daily backups
+
 ## 2026-11
 - Coding agent host: headless T3 Code server in an unprivileged, memory-capped account, reachable only over the VPN mesh. The memory cgroup is now enabled on the kernel command line, and zram swap was added
 - Added a self-developed Jellyfin metadata editor: delegated, audited metadata editing for non-admin users, with a narrow backend, a container without egress, and an ingress only via the VPN proxy
