@@ -7,7 +7,7 @@
 | System | NVMe SSD | OS, application code, databases, mail archive data |
 | Fast tier | NVMe SSD | Recently added media, working and temporary data |
 | Capacity tier | 8 TB HDD (+ spare HDD) | Long-term media library, online backup repository |
-| Cloud storage | 2 TB HDD | Dedicated disk for [OpenCloud](services/opencloud.md) files, uploads and buffers |
+| Cloud storage | 2 TB HDD | Dedicated disk for [OpenCloud](services/opencloud.md) files, uploads and buffers; also holds the [application snapshots](backup-recovery.md) |
 | Offline | Portable SSD | Encrypted offline backup copy, disconnected between runs |
 
 The internal disks use ext4. The Pi boots from NVMe; the SD card is not part of the running system.
@@ -45,3 +45,13 @@ flowchart TB
 - **mergerfs is not RAID.** It provides no redundancy. Important data is protected by [backups](backup-recovery.md); the media library is treated as non-critical.
 - Disk health is checked with SMART, including periodic long self-tests that are scheduled by the job coordinator.
 - A storage watchdog alerts on low free space before applications start failing.
+
+## When a disk drops out
+
+USB disks can lose their connection for a moment. Without a guard, applications would keep writing into the empty mount point on the system disk. A self-written watchdog runs every two minutes and whenever a disk appears or disappears:
+
+1. It stops only the applications that use the affected disk. It reads this from their mounts, so a new container needs no extra entry.
+2. When the disk is back, it checks the filesystem, mounts it, does a write test and restores the mergerfs pools built on it.
+3. It starts the applications that were running before and reports the result.
+
+One alert is sent per incident, not one per check. The script is tested against simulated disks, services and containers on every push.

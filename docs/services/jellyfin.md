@@ -32,4 +32,4 @@ Jellyfin is the service where performance is noticed immediately. The [job coord
 
 ## Delegated metadata editing
 
-Family members can correct titles, episode numbers, artwork and provider matches through the separate [metadata editor](metadata-editor.md) without becoming Jellyfin administrators.
+Jellyfin only lets administrators edit metadata. For this I wrote the [metadata editor](metadata-editor.md), which gives trusted users this one ability for selected libraries. It is available as an open-source plugin.

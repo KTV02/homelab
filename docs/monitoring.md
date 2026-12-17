@@ -5,9 +5,12 @@
 | Component | Watches |
 |---|---|
 | [Netdata](https://www.netdata.cloud/) | CPU, memory, temperatures, disk usage and I/O, network, containers |
-| Storage watchdog | Free space on the data disks |
+| Storage watchdog | Free space and lost disks. It [remounts them and restarts the affected applications](storage.md#when-a-disk-drops-out) |
+| Service check | More than 200 checks against a recorded baseline: units, containers, mounts, ports, private routes, firewall. Used after changes and in the [rebuild rehearsal](infrastructure-as-code.md) |
+| Function check | Application tests against the running versions, for example after updates |
 | Boot monitor | System state after a reboot |
 | Backup monitor | Backup age, failed backup or maintenance runs, offline backup due date |
+| Delivery pipeline | Waiting approvals, finished and failed [deployments](delivery.md) |
 | Container vulnerability scan | Weekly CVE scan of running images ([Trivy](https://trivy.dev/)) |
 | Image update check | Newer upstream versions of deployed images |
 | Security bulletin flow | VPN vendor security bulletins (RSS), deduplicated |

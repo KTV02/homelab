@@ -13,7 +13,7 @@ The homelab consists of two sites that are joined into one private network by a 
 2. **Private ingress.** Web applications listen on loopback and use the mesh TLS proxy. DNS uses a dedicated listener on the VPN interface.
 3. **Media playback is the top priority.** Heavy background work yields while someone is watching.
 4. **Remote site is autonomous.** The hut keeps itself frost-free even if the home server or the uplink is down.
-5. **Data is recoverable.** Encrypted, versioned backups plus an offline copy that ransomware cannot reach.
+5. **Data is recoverable.** Encrypted, versioned backups plus an offline copy that ransomware cannot reach. The server itself can be [rebuilt from code](infrastructure-as-code.md), and the full restore is rehearsed.
 6. **Problems come to me.** Important failures are pushed as alerts instead of waiting to be discovered.
 
 ## Two-site setup
@@ -80,5 +80,6 @@ Authorized clients send DNS queries over the VPN to CoreDNS on the home server. 
 | Docker Compose stacks | PdfSearch, mail archive, Pi-hole and further application stacks |
 | systemd timers | Backups, watchdogs, scans, maintenance jobs |
 | Node-RED | Coordination of heavy jobs, notification flows |
+| Ansible | Builds a replacement server from an empty disk. It never runs against the live one |
 
-See also: [networking](networking.md), [storage](storage.md), [services](services/README.md).
+See also: [networking](networking.md), [storage](storage.md), [services](services/README.md), [infrastructure as code](infrastructure-as-code.md), [application delivery](delivery.md).

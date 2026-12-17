@@ -3,6 +3,14 @@
 Notable changes to the homelab (infrastructure, services, practices). Newest first.
 
 ## 2026-12
+- Infrastructure as code: the main server is rebuilt by an Ansible playbook. Manual guides, setup scripts and captured inventories were replaced
+- Rebuild rehearsal: the first complete run restored the real backup in an isolated VM, with all 40 steps and 31 data checks passed
+- GitHub Actions builds the server from nothing on ARM64 whenever the playbook changes and once a month
+- Backup: one encrypted snapshot per application every night, image versions recorded with the data, credentials in a separate bundle
+- PdfSearch: releases through a pipeline with short-lived identities, manual approval and checks after the deployment
+- Storage watchdog: covers all disks, stops only the affected applications and starts them again after the disk returned
+- Metadata editor: published as an open-source Jellyfin plugin; the separate web app was retired
+- Coding agent host: own rootless Docker, project sync with the laptop, job queue and takeover after usage limits
 - Flashcards: self-hosted Anki sync server (loopback only, reachable over the VPN mesh) and an idempotent import job that turns AI-generated cards from a private repository into decks, keeps learning progress on edits, and writes daily backups
 
 ## 2026-11

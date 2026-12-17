@@ -1,19 +1,26 @@
 # Jellyfin Metadata Editor
 
-> A self-developed web app that lets trusted family members fix film and series metadata in Jellyfin without becoming Jellyfin administrators.
+> Lets trusted users fix film and series metadata in Jellyfin without becoming Jellyfin administrators. Started as a separate web app for my own server, now an open-source Jellyfin plugin.
 
 | | |
 |---|---|
-| Type | Self-developed |
-| Runtime | Docker Compose, a single container |
-| Stack | Python standard library only (no third-party packages), plain HTML/CSS/JavaScript |
-| Status | In production since November 2026 |
+| Type | Self-developed, open source: [Jellyfin-Metadata-Editor-Plugin](https://github.com/KTV02/Jellyfin-Metadata-Editor-Plugin) |
+| Current edition | Jellyfin server plugin (C#/.NET, shared web front end), public preview |
+| First edition | Web app in a single container (Python standard library only, plain HTML/CSS/JavaScript), in use in November 2026, retired in December 2026 |
+
+## From web app to plugin
+
+The first edition ran next to Jellyfin and needed its own container, its own route and an administrator API key. That is a lot to set up and to protect for one function. As a plugin, the editor runs inside Jellyfin: no extra service, no API key and an installation from Jellyfin's plugin catalog. Administrators choose for each user and library who may browse, edit or review. Changes are recorded, and eligible ones can be reverted.
+
+After the plugin was published, I removed the first edition from the server and revoked its key. Installation, limits and the verification record are in the plugin's repository.
+
+**The rest of this page describes the first edition.** The plugin reuses its front end.
 
 ## The problem
 
 Jellyfin's permission model is coarse. In the installed version (12.2), every metadata write requires an administrator: editing an item, refreshing it, changing artwork or applying a provider match. API keys have no scopes either. The only built-in way to let someone correct a wrong episode number or poster would be to make them a server administrator, which would also give them users, plugins, libraries and settings.
 
-## The approach: delegated authorization behind a narrow backend
+## First edition: delegated authorization behind a narrow backend
 
 ```mermaid
 flowchart LR

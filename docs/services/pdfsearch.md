@@ -32,7 +32,11 @@ flowchart LR
 
 ## Separation of public code and private deployment
 
-The public repository contains only source code. Environment files, Compose overrides, documents, mail and cloud credentials, and runtime data are kept in a separate private deployment configuration. Development happens in a separate working copy because production uses bind mounts.
+The public repository contains only source code. Environment files, Compose overrides, documents, mail and cloud credentials, and runtime data are kept in a separate private deployment configuration. There is no source checkout on the server.
+
+## Releases
+
+A push to the main branch is tested and built as ARM64 images. After my approval the pipeline deploys them through the VPN mesh, and the server checks health and per-user access before the release counts as successful. The previous version stays available for a rollback. [How the pipeline is restricted](../delivery.md)
 
 ## Operational notes
 

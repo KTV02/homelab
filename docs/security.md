@@ -40,10 +40,16 @@ flowchart TB
 - Secrets live in private configuration or credential files with tight permissions, or are encrypted at rest with keys provided through systemd credentials.
 - No secrets in code, flows, browser code, logs or Git. Public source code is maintained separately from private deployment values.
 - Signing keys for security-relevant proofs are isolated from the services that consume them.
+- The credentials needed for a rebuild are in one encrypted bundle, separate from the application backups. The private repository is scanned for credentials on every push.
+
+**Delivery**
+- Pipelines authenticate with short-lived identities instead of stored VPN keys. They reach one restricted entry point and nothing else ([application delivery](delivery.md)).
+- A push can deliver a new application version, but cannot change how it is deployed.
 
 **Integrity and recoverability**
 - Mail archive originals are stored immutably with SHA-256 checksums and an HMAC-chained audit log.
 - Backups are encrypted client-side; an offline copy is kept disconnected.
+- Recoverability is tested with the real backup in an isolated VM ([infrastructure as code](infrastructure-as-code.md)).
 
 **Continuous review**
 - Weekly container CVE scans and upstream update checks.
