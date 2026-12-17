@@ -32,4 +32,4 @@ Jellyfin is the service where performance is noticed immediately. The [job coord
 
 ## Delegated metadata editing
 
-Jellyfin only lets administrators edit metadata. For this I wrote the [metadata editor](metadata-editor.md), which gives trusted users this one ability for selected libraries. It is available as an open-source plugin.
+Jellyfin only lets administrators edit metadata. For this I wrote the [metadata editor](metadata-editor.md), which gives trusted users this one ability for selected libraries. It runs as a Jellyfin plugin and is open source.
